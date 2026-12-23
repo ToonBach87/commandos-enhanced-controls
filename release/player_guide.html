@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Commandos Enhanced Controls – Player Guide (Public Beta)</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1d2327; --muted: #5b6770; --olive: #4a5a2e; --olive-d: #34411f; --olive-l: #eef1e6;
+    --sand: #c9a64b; --sand-l: #fbf5e4; --line: #d9ded3; --red: #a3442f; --red-l: #f8ebe7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Inter", "Liberation Sans", sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.38;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 15mm 11mm; position: relative; overflow: hidden;
+          break-after: page; page-break-after: always; }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 6.5mm; font-size: 7.3pt; color: var(--muted);
+          display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1.6mm; }
+  h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 25pt; line-height: 1.05; margin: 0; letter-spacing: -0.3px; }
+  h2 { font-family: "Inter Display", "Inter", sans-serif; font-size: 13.5pt; margin: 0 0 2.2mm; color: var(--olive-d);
+       display: flex; align-items: center; gap: 2.4mm; }
+  h2 .n { display: inline-flex; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--olive); color: #fff;
+          font-size: 9pt; align-items: center; justify-content: center; flex: none; }
+  h3 { font-size: 10pt; margin: 0 0 1.2mm; color: var(--ink); }
+  p { margin: 0 0 1.8mm; }
+  ul, ol { margin: 0 0 1.8mm; padding-left: 5mm; }
+  li { margin: 0 0 0.8mm; }
+  section { margin-bottom: 4.2mm; }
+  code, .mono { font-family: "Liberation Mono", monospace; font-size: 8.4pt; background: #f1f3ee; padding: 0.2mm 1mm;
+                border-radius: 1mm; }
+  .k { display: inline-block; font-family: "Inter", sans-serif; font-weight: 600; font-size: 7.8pt; line-height: 1;
+       padding: 0.9mm 1.6mm; border: 1px solid #aab3a0; border-bottom-width: 2px; border-radius: 1.2mm;
+       background: #fff; color: var(--ink); white-space: nowrap; vertical-align: 0.2mm; }
+  .hero { background: linear-gradient(135deg, var(--olive-d), var(--olive) 70%, #5d6e38); color: #fff;
+          margin: -13mm -15mm 5mm; padding: 11mm 15mm 8mm; position: relative; }
+  .hero .sub { font-size: 10.5pt; opacity: 0.92; margin-top: 2mm; max-width: 140mm; }
+  .badge { display: inline-block; background: var(--sand); color: #2b2410; font-weight: 800; letter-spacing: 1.5px;
+           font-size: 8pt; padding: 1.1mm 2.6mm; border-radius: 1mm; margin-bottom: 3mm; }
+  .hero .ver { position: absolute; right: 15mm; top: 11mm; text-align: right; font-size: 8pt; opacity: 0.85; }
+  .box { border-radius: 2mm; padding: 2.6mm 3.4mm; margin: 0 0 3mm; }
+  .beta { background: var(--sand-l); border: 1px solid #ead9a6; }
+  .note { background: var(--olive-l); border: 1px solid #d6dec5; }
+  .warn { background: var(--red-l); border: 1px solid #ecd0c7; }
+  .box h3 { margin-bottom: 0.8mm; }
+  .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.4mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 2mm; font-size: 8.6pt; }
+  th { text-align: left; background: var(--olive); color: #fff; font-weight: 600; padding: 1.4mm 2mm; font-size: 8.2pt; }
+  td { padding: 1.3mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f9f5; }
+  td.c1 { font-weight: 600; white-space: nowrap; }
+  .num { display: inline-flex; width: 4.6mm; height: 4.6mm; border-radius: 1mm; background: var(--olive-d); color: #fff;
+         font-size: 7.6pt; font-weight: 700; align-items: center; justify-content: center; margin-right: 1.4mm; }
+  .step { display: flex; gap: 2.4mm; margin-bottom: 1.6mm; }
+  .step .s { flex: none; width: 5mm; height: 5mm; border-radius: 50%; border: 1.5px solid var(--olive); color: var(--olive);
+             font-weight: 700; font-size: 7.8pt; display: flex; align-items: center; justify-content: center; margin-top: 0.2mm; }
+  .card { border: 1px solid var(--line); border-radius: 2.2mm; padding: 3mm 3.2mm; background: #fff; }
+  .card .top { display: flex; align-items: center; gap: 2.4mm; margin-bottom: 1.8mm; }
+  .card .ic { width: 11mm; height: 11mm; flex: none; }
+  .card h3 { margin: 0; font-size: 11pt; }
+  .card .how { font-size: 8pt; color: var(--muted); }
+  .card ul { padding-left: 4mm; }
+  .ini { font-family: "Liberation Mono", monospace; font-size: 8.2pt; background: #1f2622; color: #dfe6d6; border-radius: 2mm;
+         padding: 2.4mm 3.2mm; white-space: pre; margin: 0 0 2mm; line-height: 1.45; }
+  .ini .c { color: #8fa07a; } .ini .del { color: #e48d76; text-decoration: line-through; } .ini .add { color: #f3d27a; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8pt; }
+  .tight li { margin-bottom: 0.4mm; }
+  .hk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2mm 4mm; font-size: 8.4pt; }
+  .hk div { display: flex; gap: 2mm; align-items: baseline; border-bottom: 1px dotted var(--line); padding-bottom: 0.7mm; }
+  .hk .k { min-width: 9mm; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ PAGE 1: install -->
+<div class="page">
+  <div class="hero">
+    <div class="ver">Public beta<br>version 0.9.0-beta.1</div>
+    <div class="badge">BETA</div>
+    <h1>Commandos Enhanced Controls</h1>
+    <div class="sub">Modern, context-sensitive mouse controls for <b>Commandos: Behind Enemy Lines</b>. Missions, enemies and balance are untouched. The original keys and knapsack still work.</div>
+  </div>
+
+  <div class="box beta">
+    <h3>This is a beta</h3>
+    <p>Thank you for trying CEC! It has been tested on <b>Windows 11</b> and on <b>Linux</b> (Wine and Proton). Windows 10 and other versions of the game have not been tested yet. If anything goes wrong, see <b>“Sending a report”</b> on page 4.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>What you need</h2>
+    <ul class="tight">
+      <li>The <b>GOG version</b> of <i>Commandos: Behind Enemy Lines</i> (the original game, not <i>Beyond the Call of Duty</i>).</li>
+      <li>Single-player missions. In network games CEC's contextual controls stay off.</li>
+      <li>CEC checks your game when it starts. With any other version of the game, it switches itself off and the game runs normally.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Installation</h2>
+    <div class="cols">
+      <div>
+        <h3>Windows</h3>
+        <div class="step"><div class="s">1</div><div>Open the game folder: the one that contains <code>comandos.exe</code>. In GOG Galaxy: game ▸ <i>Manage installation</i> ▸ <i>Show folder</i>.</div></div>
+        <div class="step"><div class="s">2</div><div>Copy <code>winmm.dll</code> and <code>cec.ini</code> from this package into that folder. Windows may ask for permission if the game is under <i>Program Files</i>: allow it.</div></div>
+        <div class="step"><div class="s">3</div><div>Start the game as usual.</div></div>
+      </div>
+      <div>
+        <h3>Linux (Heroic, Lutris, Wine, Proton)</h3>
+        <div class="step"><div class="s">1</div><div>Copy <code>winmm.dll</code> and <code>cec.ini</code> into the game folder, next to <code>comandos.exe</code>.</div></div>
+        <div class="step"><div class="s">2</div><div>Add the environment variable<br><code>WINEDLLOVERRIDES=winmm=n,b</code><br><b>Heroic:</b> game ▸ Settings ▸ Advanced ▸ Environment variables.<br><b>Lutris:</b> Configure ▸ System options ▸ Environment variables.<br><b>Wine:</b> <code>WINEDLLOVERRIDES=winmm=n,b wine comandos.exe</code></div></div>
+        <div class="step"><div class="s">3</div><div>Already have a <code>WINEDLLOVERRIDES</code> value? Keep it and add <code>;winmm=n,b</code> to the end.</div></div>
+        <p class="small muted">Without this setting Wine/Proton may ignore CEC. It is harmless where it is not needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Check that CEC is working</h2>
+    <div class="cols">
+      <div>
+        <h3>In the game folder</h3>
+        <p>After starting the game, a new file <code>cec_mod.log</code> appears beside <code>comandos.exe</code>. Open it with any text editor. Near the top it should say:</p>
+        <p><code>exe sha256=349fab97… -&gt; SUPPORTED</code></p>
+        <p class="small muted">Windows, game under <i>Program Files</i>: if the log is not in the game folder, Windows may have put it in<br><code>%LOCALAPPDATA%\VirtualStore\Program Files (x86)\…</code> (paste that into the Explorer address bar, then open the game's folder).</p>
+      </div>
+      <div>
+        <h3>In a mission (10-second test)</h3>
+        <ol class="tight">
+          <li>Select the Green Beret (<span class="k">1</span>) and point at an enemy: the cursor turns into the <b>knife</b> without pressing anything.</li>
+          <li>Roll the <b>mouse wheel</b>: it switches to the <b>pistol</b>.</li>
+          <li>Hold <span class="k">Z</span> and move the mouse: the <b>camera moves</b>.</li>
+        </ol>
+        <p>All three work? CEC is running.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="box note">
+    <h3>Nothing is changed permanently</h3>
+    <p>CEC does not modify the game's files or your saves. Its changes exist only while the game is running. Deleting the files removes it completely (page 4).</p>
+  </div>
+
+  <div class="foot"><span>Commandos Enhanced Controls · Player Guide · version 0.9.0-beta.1</span><span>1 / 4</span></div>
+</div>
+
+<!-- ============================================================ PAGE 2: modes -->
+<div class="page">
+  <h2><span class="n">4</span>The three modes</h2>
+  <p>CEC works with your normal mouse. Two held keys add two extra modes. Let go, and you are back in Normal Mode.</p>
+
+  <div class="cols3" style="margin-bottom:4mm">
+    <div class="card">
+      <div class="top">
+        <svg class="ic" viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="34" rx="11" fill="#eef1e6" stroke="#4a5a2e" stroke-width="2"/><line x1="20" y1="3" x2="20" y2="17" stroke="#4a5a2e" stroke-width="2"/><rect x="18" y="8" width="4" height="7" rx="2" fill="#c9a64b"/></svg>
+        <div><h3>Normal Mode</h3><div class="how">just point and click</div></div>
+      </div>
+      <ul class="tight">
+        <li><b>Point:</b> the right action is chosen for what is under the cursor. The cursor shows it before you click.</li>
+        <li><b>Wheel:</b> switches between the actions that make sense there. It only chooses and never acts.</li>
+        <li><b>Left click:</b> does it. Equipment for the ground (decoy, trap, Zodiac…): he walks there and uses it on arrival.</li>
+        <li><b>Right click:</b> as in the original game.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="top">
+        <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#f8ebe7" stroke="#a3442f" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="none" stroke="#a3442f" stroke-width="2"/><line x1="20" y1="2" x2="20" y2="11" stroke="#a3442f" stroke-width="2"/><line x1="20" y1="29" x2="20" y2="38" stroke="#a3442f" stroke-width="2"/><line x1="2" y1="20" x2="11" y2="20" stroke="#a3442f" stroke-width="2"/><line x1="29" y1="20" x2="38" y2="20" stroke="#a3442f" stroke-width="2"/></svg>
+        <div><h3>Combat Mode</h3><div class="how">hold <span class="k">Space</span></div></div>
+      </div>
+      <ul class="tight">
+        <li>The selected commando readies his <b>combat weapon</b> (see the table on page 3).</li>
+        <li><b>Wheel</b> while holding: switch to his other combat weapons.</li>
+        <li><b>Click an enemy</b> to attack.</li>
+        <li><b>Let go without attacking:</b> back to Normal Mode.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="top">
+        <svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fbf5e4" stroke="#c9a64b" stroke-width="2"/><path d="M20 7 l4 5 h-8z M20 33 l4 -5 h-8z M7 20 l5 4 v-8z M33 20 l-5 4 v-8z" fill="#34411f"/><circle cx="20" cy="20" r="3" fill="#34411f"/></svg>
+        <div><h3>Camera Mode</h3><div class="how">hold <span class="k">Z</span></div></div>
+      </div>
+      <ul class="tight">
+        <li><b>Move the mouse:</b> the camera follows in any direction and stops when the mouse stops.</li>
+        <li>The cursor becomes the camera cursor. Clicks are ignored while you pan.</li>
+        <li>Your commandos keep doing what you ordered; the selected action is kept.</li>
+        <li><span class="k">Ctrl</span> stays the game’s own: Ctrl + click fires vehicles and machine guns, and groups portraits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h3>What “pointing” chooses (Normal Mode)</h3>
+    <table>
+      <tr><th style="width:30%">Under the cursor</th><th>Action chosen for you</th><th style="width:30%">Wheel offers also</th></tr>
+      <tr><td class="c1">An enemy</td><td>His silent weapon if he has one (knife, syringe), otherwise his pistol</td><td>His other weapons</td></tr>
+      <tr><td class="c1">Open ground</td><td>Move</td><td>His ground equipment (page 3)</td></tr>
+      <tr><td class="c1">A body</td><td>The Hand: pick up and carry (Green Beret and Spy)</td><td>–</td></tr>
+      <tr><td class="c1">His own placed equipment</td><td>The Hand: take back his decoy, a trap or a bomb</td><td>–</td></tr>
+      <tr><td class="c1">A wounded comrade</td><td>Unchanged</td><td>First aid, if he carries a kit (also over himself when wounded)</td></tr>
+      <tr><td class="c1">Vehicles, barrels, a placed Zodiac</td><td>The game's own action (drive, use, board), unchanged</td><td>The Hand, where he can pick it up</td></tr>
+    </table>
+    <p class="small muted">A weapon you pick yourself (hot key, knapsack or wheel) stays selected while you aim. An armed knife puts itself away after he has finished an order on open ground.</p>
+  </section>
+
+  <section>
+    <h3>Group Combat Mode</h3>
+    <p>Select several commandos (<span class="k">Ctrl</span> + click their portraits, or drag a selection box as in the original game), then hold <span class="k">Space</span>: <b>all of them</b> ready their pistols (the Driver his SMG). Click an enemy and every one of them fires. If any member cannot take part (for example one is carrying a body), nothing is prepared; the group stays as it was. Let go of <span class="k">Space</span> to stand down.</p>
+  </section>
+
+  <div class="box warn">
+    <h3>Intentional behaviour (not bugs)</h3>
+    <ul class="tight">
+      <li><b>After you attack</b> while holding <span class="k">Space</span>, the weapon <b>stays armed</b> when you let go, until you <b>right-click</b>. This lets you keep shooting.</li>
+      <li>Combat Mode does nothing while a commando is carrying a body, digging in with the shovel, or busy placing equipment.</li>
+      <li>While carrying a body nothing changes automatically. Drop it with the original <b>right-click</b>.</li>
+      <li>One-key abilities stay on their original keys: decoy on/off <span class="k">I</span>, detonate <span class="k">A</span>, diving suit <span class="k">D</span>, uniform <span class="k">U</span>, pliers <span class="k">W</span>.</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span>Commandos Enhanced Controls · Player Guide · version 0.9.0-beta.1</span><span>2 / 4</span></div>
+</div>
+
+<!-- ============================================================ PAGE 3: commandos + hot keys -->
+<div class="page">
+  <h2><span class="n">5</span>The six commandos</h2>
+  <p>What CEC offers each commando. In each list the <b>first item is the default</b>; roll the wheel for the others. Equipment only appears when he actually has it and the game allows it.</p>
+  <table>
+    <tr><th style="width:17%">Commando</th><th style="width:23%">Pointing at an enemy</th><th style="width:27%">Open ground (wheel)</th><th style="width:16%">Combat Mode</th><th>Also</th></tr>
+    <tr><td class="c1"><span class="num">1</span>Green Beret</td><td>Knife, pistol</td><td>Move, decoy<br><span class="muted">on snow:</span> Move, shovel, decoy</td><td>Pistol, knife</td><td>Hand on bodies; Hand takes back his decoy</td></tr>
+    <tr><td class="c1"><span class="num">2</span>Sniper</td><td>Pistol, sniper rifle</td><td>Move</td><td>Sniper rifle, pistol</td><td>–</td></tr>
+    <tr><td class="c1"><span class="num">3</span>Marine</td><td>Knife, pistol, harpoon</td><td>Move<br><span class="muted">at the water:</span> Move, Zodiac</td><td>Pistol, harpoon, knife</td><td>Wheel over his placed Zodiac: the Hand takes it back</td></tr>
+    <tr><td class="c1"><span class="num">4</span>Sapper</td><td>Pistol, grenade</td><td>Move, trap, time bomb, remote bomb, grenade</td><td>Pistol, grenade</td><td>Hand takes back traps and bombs; detonate with <span class="k">A</span></td></tr>
+    <tr><td class="c1"><span class="num">5</span>Driver</td><td>Pistol, SMG</td><td>Move</td><td>SMG, pistol</td><td>Vehicles: the game's own action</td></tr>
+    <tr><td class="c1"><span class="num">6</span>Spy</td><td>Syringe, pistol; insignia when in uniform</td><td>Move</td><td>Pistol, syringe</td><td>Hand on bodies; uniform with <span class="k">U</span></td></tr>
+  </table>
+  <p class="small muted">Ground equipment: point where you want it, roll the wheel to choose it, then click. He walks there and places it once he arrives. If you point somewhere unsuitable before clicking, the choice returns to Move.</p>
+
+  <section style="margin-top:4mm">
+    <h2><span class="n">6</span>Original game keys that still matter</h2>
+    <p>All original keys and the knapsack work exactly as before. The most useful ones:</p>
+    <div class="hk">
+      <div><span class="k">1</span>–<span class="k">6</span> select a commando</div>
+      <div><span class="k">Esc</span> game menu</div>
+      <div><span class="k">P</span> pause</div>
+      <div><span class="k">Ctrl</span>+<span class="k">S</span> quick save</div>
+      <div><span class="k">Ctrl</span>+<span class="k">L</span> quick load</div>
+      <div><span class="k">←</span><span class="k">→</span><span class="k">↑</span><span class="k">↓</span> scroll the map</div>
+      <div><span class="k">C</span> / <span class="k">S</span> crouch and stand</div>
+      <div><span class="k">Tab</span> interface left/right</div>
+      <div><span class="k">H</span> Hand</div>
+      <div><span class="k">X</span> knife</div>
+      <div><span class="k">G</span> pistol</div>
+      <div><span class="k">M</span> SMG (Driver)</div>
+      <div><span class="k">R</span> sniper rifle</div>
+      <div><span class="k">J</span> harpoon / trap</div>
+      <div><span class="k">E</span> grenade</div>
+      <div><span class="k">L</span> syringe (Spy)</div>
+      <div><span class="k">Q</span> decoy</div>
+      <div><span class="k">I</span> decoy on/off</div>
+      <div><span class="k">F</span> shovel</div>
+      <div><span class="k">B</span> bombs</div>
+      <div><span class="k">A</span> detonator</div>
+      <div><span class="k">T</span> Zodiac</div>
+      <div><span class="k">D</span> diving suit / insignia</div>
+      <div><span class="k">U</span> uniform (Spy)</div>
+      <div><span class="k">W</span> pliers</div>
+      <div><span class="k">K</span> first aid</div>
+    </div>
+  </section>
+
+  <div class="box note" style="margin-top:4mm">
+    <h3>Tips</h3>
+    <ul class="tight">
+      <li>Watch the cursor: it always shows what a left click will do.</li>
+      <li>Not what you want? Roll the wheel. Still not? Use the original key or the knapsack: CEC keeps your choice.</li>
+      <li>Combat Mode is quickest for emergencies: hold <span class="k">Space</span>, click the enemy, right-click when done.</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span>Commandos Enhanced Controls · Player Guide · version 0.9.0-beta.1</span><span>3 / 4</span></div>
+</div>
+
+<!-- ============================================================ PAGE 4: settings, troubleshooting -->
+<div class="page">
+  <h2><span class="n">7</span>Changing settings: <code style="font-size:11pt">cec.ini</code></h2>
+  <div class="cols">
+    <div>
+      <p><code>cec.ini</code> sits next to <code>winmm.dll</code>. Open it with Notepad or any text editor. <b>It explains every setting and lists every key name</b>, so you never need anything else.</p>
+      <ul class="tight">
+        <li>Every setting has its own line, already set to its default. To change one, <b>edit its value</b>.</li>
+        <li>Lines starting with <code>;</code> are notes and examples and do nothing.</li>
+        <li>Save the file and restart the game.</li>
+        <li>A mistake is harmless: CEC keeps the default and <code>cec_mod.log</code> explains why.</li>
+        <li class="small muted">Windows, game under <i>Program Files</i>: if Notepad cannot save there, edit a copy on the Desktop and copy it back.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Example: Combat Mode on <span class="k">V</span> instead of <span class="k">Space</span></h3>
+      <div class="ini"><span class="c">Before:</span>
+COMBAT_KEY = <span class="del">SPACE</span>           <span class="c">; default and recommended</span>
+<span class="c">After:</span>
+COMBAT_KEY = <span class="add">V</span>               <span class="c">; default and recommended</span></div>
+      <h3>More examples (edit the existing line)</h3>
+      <div class="ini">PAN_KEY = V           <span class="c">; pan with V instead of Z</span>
+PAN_SENS = 2          <span class="c">; camera twice as fast</span>
+DISABLE = on          <span class="c">; switch CEC off for a test</span></div>
+    </div>
+  </div>
+  <p><b>Good free keys:</b> <span class="k">Space</span> <span class="k">Caps Lock</span> <span class="k">N</span> <span class="k">V</span> <span class="k">Y</span> <span class="k">Z</span> and the mouse side buttons (<code>MOUSE4</code>, <code>MOUSE5</code>). Keys the game needs (its item letters, <span class="k">1</span>–<span class="k">6</span>, <span class="k">Tab</span>, <span class="k">Shift</span>) are refused; <code>cec.ini</code> lists them all. The recommended keys are <span class="k">Space</span> and <span class="k">Z</span>. <span class="k">Left Ctrl</span> (<code>PAN_KEY = LCTRL</code>) also works for panning, but then the game’s own Ctrl + click (vehicle and machine-gun fire) is blocked over the map.</p>
+
+  <section style="margin-top:3.5mm">
+    <h2><span class="n">8</span>Troubleshooting</h2>
+    <table>
+      <tr><th style="width:31%">Problem</th><th>What to do</th></tr>
+      <tr><td class="c1">No <code>cec_mod.log</code> appears</td><td>CEC did not load. Check that <code>winmm.dll</code> is next to <code>comandos.exe</code>. Linux: add the <code>WINEDLLOVERRIDES</code> setting (page 1). Windows under <i>Program Files</i>: also look in the VirtualStore folder (page 1).</td></tr>
+      <tr><td class="c1">The log says <code>UNSUPPORTED</code></td><td>This copy of the game is a different version. CEC stays switched off and the game runs normally.</td></tr>
+      <tr><td class="c1">A key or setting is ignored</td><td>Search the log for <code>refused</code> or <code>NOT understood</code>. The same line says why.</td></tr>
+      <tr><td class="c1">Camera panning feels wrong</td><td>Try <code>PAN_SENS</code> (speed) or <code>PAN_INPUT = pointer</code> in <code>cec.ini</code>.</td></tr>
+      <tr><td class="c1">Something behaves oddly</td><td>Set <code>DISABLE = on</code> to compare with the original game, then send a report.</td></tr>
+    </table>
+  </section>
+
+  <div class="cols">
+    <div class="box beta">
+      <h3>Sending a report</h3>
+      <ol class="tight">
+        <li>Close the game.</li>
+        <li>Find <code>cec_mod.log</code> in the game folder (see page 1 if it is not there). The previous session is kept as <code>cec_mod.prev.log</code>.</li>
+        <li>Open an issue on GitHub (<code>https://github.com/ToonBach87/commandos-enhanced-controls/issues</code>) and attach both files. Say what happened, in which mission, roughly when, and your system (Windows version, or Linux with Wine or Proton).</li>
+      </ol>
+      <p class="small muted">The log holds CEC's messages and the game folder's location, nothing else from your computer. Copy the logs before playing again: each game start replaces the older one.</p>
+    </div>
+    <div>
+      <div class="box note">
+        <h3>Uninstalling</h3>
+        <p>Delete <code>winmm.dll</code>, <code>cec.ini</code>, <code>cec_mod.log</code> and <code>cec_mod.prev.log</code> from the game folder. On Linux you may also remove the <code>WINEDLLOVERRIDES</code> setting. Your game and saves are untouched.</p>
+      </div>
+      <div class="box" style="border:1px solid var(--line)">
+        <h3>Known limitations</h3>
+        <ul class="tight small">
+          <li>Tested on Windows 11 and Linux (Wine, Proton); Windows 10 not yet.</li>
+          <li>Original game only (GOG); no expansion support yet.</li>
+          <li>Single-player only. The original resolution is unchanged.</li>
+          <li>A hobby project, provided as is: no guaranteed support or updates.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Commandos Enhanced Controls · version 0.9.0-beta.1 · free software (MIT licence) · not affiliated with the game’s publishers</span><span>4 / 4</span></div>
+</div>
+
+</body>
+</html>

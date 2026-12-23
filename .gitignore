@@ -1,0 +1,97 @@
+# ------------------------------------------------------------------
+# Commandos Enhanced Controls — .gitignore
+# Proprietary game files, third-party binaries, RE databases and
+# generated artefacts must never be committed.
+# ------------------------------------------------------------------
+
+# --- Proprietary game files (baseline + working copies) -------------
+/game/original/*
+/game/working/*
+!/game/original/.gitkeep
+!/game/working/.gitkeep
+/game/saves/
+# Never commit game binaries/data anywhere in the tree
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.tsk
+WARGAME.DIR
+DATOS/
+VIDEO/
+OUTPUT/
+*.pdf
+
+# --- Wine / Proton prefixes ------------------------------------------
+/prefixes/
+/wineprefix*/
+*.reg
+drive_c/
+dosdevices/
+
+# --- Third-party tools (Ghidra, JDK, Node, REA, ...) -----------------
+/tools/vendor/
+/tools/downloads/
+
+# --- Reverse-engineering databases and bulk dumps --------------------
+*.gpr
+*.rep/
+*.lock
+*.lock~
+*.gzf
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.hop
+*.bndb
+*.rzdb
+/research/**/dumps/
+/research/**/*.raw.txt
+/analysis/
+/ghidra_projects/
+.rea/
+
+# --- Build outputs and logs -----------------------------------------
+/builds/*
+!/builds/.gitkeep
+/logs/*
+!/logs/.gitkeep
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+build/
+*.log
+core
+core.*
+
+# --- Test binaries compiled locally (source is fine) ----------------
+/tests/**/bin/
+
+# --- Editor / OS ----------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Local Claude / MCP config (may contain absolute paths) ---------
+.mcp.json
+.claude/settings.local.json
+
+# --- Python caches ----------------------------------------------------
+__pycache__/
+*.pyc
+
+# --- Extracted or rendered game artwork (never committed or distributed) ---
+*.ppm
+*.rgba
+/logs/stage53_shots/
